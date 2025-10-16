@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Factory Mission</title>
+<style>
+body { background-color: #000; color: #0f0; font-family: monospace; text-align: center; padding-top: 100px; }
+input { background: #111; border: 1px solid #0f0; color: #0f0; padding: 10px; font-size: 18px; }
+button { background: #0f0; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+#message { margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>⚠️ IA DE THE PROGRESS FACTORY ⚠️</h1>
+<p>Signal brouillé... Entrez le mot de passe pour reprendre le contrôle.</p>
+<input type="text" id="password" placeholder="Mot de passe">
+<button onclick="checkPassword()">VALIDER</button>
+<p id="message"></p>
+<script>
+function checkPassword() {
+  const pwd = document.getElementById("password").value.trim().toUpperCase();
+  if (pwd === "MASTERE") {
+    document.body.innerHTML = `
+      <h1>🟢 SYSTÈME RÉTABLI</h1>
+      <p>Bravo, vous avez repris le contrôle !</p>
+      <p>Code final : <b>M.A.S.T.E.R.E</b></p>
+      <p>📸 Prenez une photo et montrez-la au maître du jeu !</p>
+    `;
+  } else {
+    document.getElementById("message").innerHTML = "⛔ Mot de passe incorrect. Signal perturbé...";
+    setTimeout(()=>document.getElementById("message").innerHTML="",3000);
+  }
+}
+</script>
+</body>
+</html>
+
